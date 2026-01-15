@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azhurium Intelligence Core v4.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #020617;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        /* Smooth Transition Overlay */
+        #transition-overlay {
+            position: fixed;
+            inset: 0;
+            background: #3b82f6;
+            z-index: 999;
+            transform: scaleY(0);
+            transform-origin: bottom;
+        }
+
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .img-box {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .glass-card:hover img { transform: scale(1.1); }
+
+        .verified-badge {
+            background: #1d9bf0;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            margin-left: 6px;
+            box-shadow: 0 0 10px rgba(29, 155, 240, 0.4);
+        }
+
+        #app-interface { display: none; opacity: 0; }
+        #archive-modal { display: none; background: rgba(0,0,0,0.85); backdrop-filter: blur(20px); }
+    </style>
+</head>
+<body>
+
+    <div id="transition-overlay"></div>
+
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-6 relative">
+        <div class="liquid-glass p-10 max-w-md w-full text-center z-10">
+            <h1 class="text-4xl font-extrabold mb-2 tracking-tighter">AZHURIUM</h1>
+            <p class="text-blue-400 text-xs tracking-[0.3em] mb-10 uppercase font-semibold">Intelligence Access</p>
+            <input type="text" id="userInput" placeholder="Masukkan Identitas..." 
+                class="w-full bg-white/5 border border-white/10 p-4 rounded-2xl mb-6 text-center focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+            <button onclick="startTransition()" class="w-full bg-blue-600 py-4 rounded-2xl font-bold hover:bg-blue-500 shadow-xl transition-all">DECRYPT CORE</button>
+        </div>
+    </div>
+
+    <div id="app-interface">
+        <nav class="fixed top-0 w-full z-40 p-6">
+            <div class="max-w-7xl mx-auto liquid-glass px-8 py-4 flex justify-between items-center">
+                <div class="text-xl font-bold tracking-tighter">AZHURIUM<span class="text-blue-500">.CORE</span></div>
+                <div class="flex items-center px-4 py-2 bg-white/5 rounded-full border border-white/10">
+                    <span id="nav-user" class="text-sm font-semibold uppercase tracking-widest">USER</span>
+                    <div class="verified-badge"><i class="fas fa-check"></i></div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="max-w-7xl mx-auto pt-44 px-6 pb-20">
+            <div class="text-center mb-20">
+                <h2 class="text-6xl font-extrabold mb-6 leading-none" data-aos="fade-down">Sistem Database <br><span class="text-blue-500 underline decoration-blue-500/20">Kerajaan Azhurium</span></h2>
+                <div class="flex justify-center gap-4">
+                    <button class="bg-white text-black px-10 py-4 rounded-full font-bold hover:scale-105 transition-all">Lihat Data</button>
+                    <button onclick="openArchiveModal()" class="liquid-glass px-10 py-4 rounded-full font-bold border-white/20 hover:bg-white/10 transition-all">Archives</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="liquid-glass glass-card group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="img-box">
+                        <img src="gambar.png" alt="Satellite Network">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-2">Jaringan Satelit</h3>
+                        <p class="text-slate-400 text-sm">Pemantauan visual real-time seluruh distrik melalui orbit sinkron.</p>
+                    </div>
+                </div>
+
+                <div class="liquid-glass glass-card group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="img-box">
+                        <img src="foto.png" alt="Microchip">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-2">Azhu Q-Chip</h3>
+                        <p class="text-slate-400 text-sm">Pemrosesan data kristal cair dengan keamanan enkripsi kuantum.</p>
+                    </div>
+                </div>
+
+                <div class="liquid-glass glass-card group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="img-box">
+                        <img src="img.png" alt="Verified Badge">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-2">Azhu verified</h3>
+                        <p class="text-slate-400 text-sm">Verifikasi bahwa data anda selama mengunjungi situs web ini telah terenkripsi</p>
+                    </div>
+                </div>
+
+                 <div class="liquid-glass glass-card group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="img-box">
+                        <img src="cloude.png" alt="server">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-2">AzhuCloud</h3>
+                        <p class="text-slate-400 text-sm">Server milik Inteligen Azhurium untuk melindungi dan menyimpan data</p>
+                    </div>
+                </div>
+
+                 <div class="liquid-glass glass-card group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="img-box">
+                        <img src="image.png" alt="cyber security">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-2">CyberScurityTeam (SCT)</h3>
+                        <p class="text-slate-400 text-sm">Kami memiliki tim khusus yang mengelola dan melindungi data cyber dan sandi negara</p>
+                    </div>
+                </div>
+
+
+                <div class="liquid-glass glass-card group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="img-box">
+                        <img src="Picture.png" alt="Agent">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-2">Divisi Intelijen</h3>
+                        <p class="text-slate-400 text-sm">Manajemen agen rahasia dan operasional taktis kerajaan.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="archive-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="liquid-glass p-10 max-w-sm w-full text-center border-blue-500/40">
+            <i class="fas fa-fingerprint text-4xl text-blue-500 mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4">Akses Terbatas</h3>
+            <input type="text" id="archiveKeyInput" placeholder="Masukkan Nama Khusus..." 
+                class="w-full bg-black/50 border border-white/10 p-3 rounded-xl mb-4 text-center outline-none focus:border-blue-500">
+            <p id="error-msg" class="text-red-500 text-[10px] mb-4 hidden font-bold">AKSES DITOLAK: HANYA AKUN KHUSUS</p>
+            <div class="flex gap-2">
+                <button onclick="closeArchiveModal()" class="flex-1 bg-white/5 py-3 rounded-xl">Batal</button>
+                <button onclick="checkArchiveAccess()" class="flex-1 bg-blue-600 py-3 rounded-xl font-bold">Verifikasi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        function startTransition() {
+            const name = document.getElementById('userInput').value;
+            if(!name) return;
+
+            document.getElementById('nav-user').innerText = name;
+
+            // GSAP Transition Animation
+            gsap.to("#transition-overlay", {
+                duration: 0.8,
+                scaleY: 1,
+                ease: "expo.inOut",
+                onComplete: () => {
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('app-interface').style.display = 'block';
+                    gsap.to("#app-interface", { opacity: 1, duration: 0.5 });
+                    gsap.to("#transition-overlay", {
+                        duration: 0.8,
+                        scaleY: 0,
+                        transformOrigin: "top",
+                        ease: "expo.inOut",
+                        delay: 0.2
+                    });
+                    AOS.refresh();
+                }
+            });
+        }
+
+        function openArchiveModal() { document.getElementById('archive-modal').style.display = 'flex'; }
+        function closeArchiveModal() { document.getElementById('archive-modal').style.display = 'none'; }
+
+        function checkArchiveAccess() {
+            if (document.getElementById('archiveKeyInput').value === "Azhurium") {
+                alert("Akses Archivest Terbuka!");
+                closeArchiveModal();
+            } else {
+                document.getElementById('error-msg').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
